@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surpresa</title>
+    <style>
+        /* Fundo totalmente branco e imagem centralizada */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Estilo inicial: invisível, borrada e levemente ampliada */
+        img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            filter: blur(35px);
+            transform: scale(1.08);
+            /* Animação suave de 4 segundos */
+            animation: focarImagem 4s ease-out forwards;
+            /* Pequena pausa de 0.5s na tela branca antes de começar */
+            animation-delay: 0.5s;
+        }
+
+        /* Efeito de surgir do branco e ganhar foco aos poucos */
+        @keyframes focarImagem {
+            0% {
+                opacity: 0;
+                filter: blur(35px);
+                transform: scale(1.08);
+            }
+            40% {
+                opacity: 0.7;
+                filter: blur(15px);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0px);
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <img src="foto.jpg" alt="Imagem">
+
+</body>
+</html>
